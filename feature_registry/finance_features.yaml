@@ -1,0 +1,28 @@
+features:
+  - name: volatility_5m
+    entity: symbol
+    domain: finance
+    window: 5m
+    agg: std(price)/avg(price)
+    description: "5-minute price volatility ratio"
+    
+  - name: momentum_10m
+    entity: symbol
+    domain: finance
+    window: 10m
+    agg: (last(price)-first(price))/first(price)
+    description: "10-minute price momentum"
+    
+  - name: volume_avg_1h
+    entity: symbol
+    domain: finance
+    window: 1h
+    agg: avg(volume)
+    description: "1-hour average volume"
+    
+  - name: price_spike_flag
+    entity: symbol
+    domain: finance
+    window: 1m
+    agg: max(price)
+    description: "1-minute price spike detection"

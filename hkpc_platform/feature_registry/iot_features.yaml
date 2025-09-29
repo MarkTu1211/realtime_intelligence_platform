@@ -1,0 +1,36 @@
+features:
+  - name: temp_rise_rate_5m
+    entity: device
+    domain: iot
+    window: 5m
+    agg: (last(temp_c)-first(temp_c))/5
+    
+  - name: vib_kurtosis_1h
+    entity: device
+    domain: iot
+    window: 1h
+    agg: kurtosis(vibration_rms)
+    
+  - name: power_zscore_24h
+    entity: device
+    domain: iot
+    window: 24h
+    agg: zscore(power_kw)
+    
+  - name: anomaly_count_1h
+    entity: device
+    domain: iot
+    window: 1h
+    agg: count_if(is_anomaly == true)
+    
+  - name: energy_per_good_unit_1h
+    entity: device
+    domain: iot
+    window: 1h
+    agg: sum(energy_kwh)/sum(good_units)
+    
+  - name: maintenance_intent_1h
+    entity: device
+    domain: iot
+    window: 1h
+    agg: count_if(intent == "maintenance")

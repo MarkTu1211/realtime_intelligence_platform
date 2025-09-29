@@ -1,0 +1,72 @@
+[
+  {
+    "id": "doc_001",
+    "domain": "maintenance",
+    "lang": "zh-yue",
+    "title": "機器震動異常處理",
+    "text": "機器震動突然升高，多數要檢查軸承潤滑狀態同緊固螺絲。先停機檢查，再觀察震動頻譜。"
+  },
+  {
+    "id": "doc_002", 
+    "domain": "maintenance",
+    "lang": "zh-yue",
+    "title": "溫度過高故障",
+    "text": "設備溫度過高通常係散熱唔夠或者冷卻系統故障。要即時檢查風扇同冷卻液。"
+  },
+  {
+    "id": "doc_003",
+    "domain": "maintenance", 
+    "lang": "zh-yue",
+    "title": "齒輪箱異響",
+    "text": "齒輪箱出現異響，多數係潤滑唔夠，先停機檢查油位，再觀察震動頻譜。"
+  },
+  {
+    "id": "doc_004",
+    "domain": "robotics",
+    "lang": "zh-yue", 
+    "title": "機器人重規劃問題",
+    "text": "機器人成日要重規劃路線，可能係環境有障礙物或者激光傳感器有問題。"
+  },
+  {
+    "id": "doc_005",
+    "domain": "robotics",
+    "lang": "zh-yue",
+    "title": "關節溫度監控",
+    "text": "機器人關節溫度升高要注意，可能係負載過大或者潤滑不足。建議減低工作強度。"
+  },
+  {
+    "id": "doc_006",
+    "domain": "energy",
+    "lang": "zh-yue",
+    "title": "電池溫度異常",
+    "text": "電池溫度升到幾多度要降載？一般超過60度就要限制充放電功率。"
+  },
+  {
+    "id": "doc_007",
+    "domain": "energy", 
+    "lang": "zh-yue",
+    "title": "微電網負荷平衡",
+    "text": "微電網負荷突然增加時，要優先使用儲能，然後先考慮削峰策略。"
+  },
+  {
+    "id": "doc_008",
+    "domain": "security",
+    "lang": "zh-yue", 
+    "title": "多地登入失敗",
+    "text": "同一用戶多地失敗登入點樣判斷暴力破解？要睇IP地理位置同時間間隔。"
+  },
+  {
+    "id": "doc_009",
+    "domain": "security",
+    "lang": "zh-yue",
+    "title": "API異常調用",
+    "text": "API調用突然增加，要檢查係咪有異常腳本或者攻擊行為。"
+  },
+  {
+    "id": "doc_010",
+    "domain": "finance",
+    "lang": "zh-yue", 
+    "title": "股價異常波動",
+    "text": "股價短時間內大幅波動，要留意係咪有重大消息或者異常交易。"
+  }
+]

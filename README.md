@@ -1,0 +1,57 @@
+# Multi-Domain Real-Time Intelligence Platform (Interview Edition)
+
+## Executive Summary
+本平台是一个"统一事件 → 特征/因子 DSL → 异常检测 → 策略/维护/调度模拟 → 粤语 RAG → 回放审计 → 可观测 & DevSecOps" 的多域快速 PoC 底座。  
+当前已实现最小可运行链路：
+- Finance: 行情 mock → 因子 (volatility, momentum) → 异常 (price_spike)
+- IoT: 设备传感器 → 温度/振动特征 → 维护预测
+- RAG: 粤语语料 → 嵌入检索 → 领域知识问答
+
+## Architecture Overview
+```
+Ingestion Layer → Feature Registry → Sliding Window Engine → Models → API Gateway
+     ↓                ↓                    ↓               ↓         ↓
+  Mock/Kafka      YAML Config        Real-time Calc    Backtest   REST API
+```
+
+## Quick Start
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Start services
+make run-core
+
+# 3. Test finance features
+bash scripts/run_finance_demo.sh
+
+# 4. Test IoT simulation
+python ingestion/iot_device_simulator.py &
+curl "http://localhost:8088/api/features/iot/dev_001"
+
+# 5. Test RAG query
+curl -X POST "http://localhost:8088/api/rag/query" -H "Content-Type: application/json" -d '{"query": "機器震動"}'
+```
+
+## Core Features
+- **Unified Event Envelope**: 统一事件格式处理多域数据
+- **Feature Registry**: YAML 配置驱动的特征定义
+- **Sliding Window Engine**: 实时特征计算引擎
+- **Anomaly Detection**: 基于统计的异常检测
+- **Replay Engine**: 事件回放一致性验证
+- **Cantonese RAG**: 粤语领域知识检索
+- **Multi-domain Support**: 金融、工业IoT、机器人、能源、安全
+
+## Domains Supported
+1. **Finance**: 行情数据 → 技术指标 → 交易策略回测
+2. **Industrial IoT**: 设备传感器 → 预测性维护 → 故障预警
+3. **Robotics**: 传感器融合 → 行为模式 → 异常检测
+4. **Energy**: 电力负载 → 需求预测 → 调度优化
+5. **Security**: 日志分析 → 入侵检测 → 威胁情报
+
+## Next Steps
+- [ ] Kafka 消费者集成
+- [ ] Redis 特征存储
+- [ ] 真实嵌入模型接入
+- [ ] Prometheus 指标导出
+- [ ] ClickHouse 历史数据

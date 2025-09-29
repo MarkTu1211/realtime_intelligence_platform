@@ -1,0 +1,36 @@
+features:
+  - name: load_volatility_15m
+    entity: meter
+    domain: energy
+    window: 15m
+    agg: std(active_power_kw)/avg(active_power_kw)
+    
+  - name: pv_utilization_ratio_1h
+    entity: meter
+    domain: energy
+    window: 1h
+    agg: avg(pv_gen_kw)/max(pv_capacity_kw)
+    
+  - name: soc_balance_index_1h
+    entity: meter
+    domain: energy
+    window: 1h
+    agg: std(soc_pct)
+    
+  - name: energy_forecast_error_30m
+    entity: meter
+    domain: energy
+    window: 30m
+    agg: abs(avg(forecast_kw) - avg(actual_kw))/avg(actual_kw)
+    
+  - name: peak_demand_ratio_1h
+    entity: meter
+    domain: energy
+    window: 1h
+    agg: max(active_power_kw)/avg(active_power_kw)
+    
+  - name: grid_stability_index_5m
+    entity: meter
+    domain: energy
+    window: 5m
+    agg: std(frequency_hz)

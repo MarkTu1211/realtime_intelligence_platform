@@ -1,0 +1,21 @@
+features:
+  - name: motion_smoothness_5m
+    entity: robot
+    domain: robotics
+    window: 5m
+    agg: std(velocity)
+    description: "Motion smoothness indicator (lower is smoother)"
+    
+  - name: task_completion_rate_1h
+    entity: robot
+    domain: robotics
+    window: 1h
+    agg: avg(task_success)
+    description: "Task completion rate in last hour"
+    
+  - name: collision_risk_score
+    entity: robot
+    domain: robotics
+    window: 2m
+    agg: max(proximity_alert)
+    description: "Maximum proximity alert in 2-minute window"

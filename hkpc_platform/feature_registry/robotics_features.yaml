@@ -1,0 +1,36 @@
+features:
+  - name: joint_temp_rise_5m
+    entity: robot
+    domain: robotics
+    window: 5m
+    agg: (last(joint_temp_avg)-first(joint_temp_avg))/5
+    
+  - name: motor_current_spike_cnt_30s
+    entity: robot
+    domain: robotics
+    window: 30s
+    agg: count_if(motor_current_zscore > 3)
+    
+  - name: nav_replan_count_15m
+    entity: robot
+    domain: robotics
+    window: 15m
+    agg: count_if(nav_event == "replan")
+    
+  - name: battery_drop_rate_10m
+    entity: robot
+    domain: robotics
+    window: 10m
+    agg: (first(battery_soc)-last(battery_soc))/10
+    
+  - name: drift_anomaly_count_1h
+    entity: robot
+    domain: robotics
+    window: 1h
+    agg: count_if(pose_drift_m > 0.5)
+    
+  - name: collision_risk_5m
+    entity: robot
+    domain: robotics
+    window: 5m
+    agg: count_if(obstacle_distance < 0.3)

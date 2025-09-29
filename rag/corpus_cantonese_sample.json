@@ -1,0 +1,66 @@
+[
+  {
+    "id": "doc_001",
+    "domain": "maintenance",
+    "lang": "zh-yue",
+    "text": "機器震動突然升高，多數要檢查軸承潤滑狀態同緊固螺絲。",
+    "keywords": ["震動", "軸承", "潤滑", "螺絲"],
+    "context": "設備維護"
+  },
+  {
+    "id": "doc_002", 
+    "domain": "maintenance",
+    "lang": "zh-yue",
+    "text": "溫度過高可能係散熱系統有問題，要清潔風扇同檢查散熱片。",
+    "keywords": ["溫度", "散熱", "風扇", "散熱片"],
+    "context": "熱管理"
+  },
+  {
+    "id": "doc_003",
+    "domain": "safety",
+    "lang": "zh-yue", 
+    "text": "如果發現異常聲音或者氣味，要即刻停機檢查，安全第一。",
+    "keywords": ["異常", "聲音", "氣味", "停機", "安全"],
+    "context": "安全操作"
+  },
+  {
+    "id": "doc_004",
+    "domain": "maintenance",
+    "lang": "zh-yue",
+    "text": "定期保養包括換油、清潔濾網、檢查電線連接是否鬆脫。",
+    "keywords": ["保養", "換油", "濾網", "電線"],
+    "context": "預防性維護"
+  },
+  {
+    "id": "doc_005",
+    "domain": "operation",
+    "lang": "zh-yue",
+    "text": "生產線停機時間過長會影響效率，要盡快找出問題所在。",
+    "keywords": ["生產線", "停機", "效率", "問題"],
+    "context": "生產運營"
+  },
+  {
+    "id": "doc_006",
+    "domain": "quality",
+    "lang": "zh-yue",
+    "text": "產品質量下降通常同設備精度有關，要校準測量儀器。",
+    "keywords": ["質量", "精度", "校準", "測量"],
+    "context": "品質控制"
+  },
+  {
+    "id": "doc_007",
+    "domain": "energy",
+    "lang": "zh-yue",
+    "text": "用電量突然增加可能係設備老化，要考慮更換或者維修。",
+    "keywords": ["用電量", "老化", "更換", "維修"],
+    "context": "能源管理"
+  },
+  {
+    "id": "doc_008",
+    "domain": "automation",
+    "lang": "zh-yue",
+    "text": "自動化系統出錯要檢查傳感器數據同控制程序設定。",
+    "keywords": ["自動化", "傳感器", "控制程序"],
+    "context": "自動化控制"
+  }
+]

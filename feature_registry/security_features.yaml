@@ -1,0 +1,21 @@
+features:
+  - name: login_attempt_rate_5m
+    entity: user
+    domain: security
+    window: 5m
+    agg: sum(login_attempts)
+    description: "Login attempts in 5-minute window"
+    
+  - name: failed_auth_ratio_10m
+    entity: user
+    domain: security
+    window: 10m
+    agg: avg(auth_failed)
+    description: "Failed authentication ratio"
+    
+  - name: suspicious_ip_count_1h
+    entity: network
+    domain: security
+    window: 1h
+    agg: sum(suspicious_ip)
+    description: "Count of suspicious IP addresses in last hour"

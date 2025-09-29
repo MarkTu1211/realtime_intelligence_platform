@@ -1,0 +1,36 @@
+features:
+  - name: volatility_5m
+    entity: symbol
+    domain: finance
+    window: 5m
+    agg: std(price)/avg(price)
+    
+  - name: momentum_15m
+    entity: symbol
+    domain: finance
+    window: 15m
+    agg: (last(price)-first(price))/first(price)
+    
+  - name: volume_avg_5m
+    entity: symbol
+    domain: finance
+    window: 5m
+    agg: avg(volume)
+    
+  - name: price_spike_5m
+    entity: symbol
+    domain: finance
+    window: 5m
+    agg: max(price)/avg(price)
+    
+  - name: sentiment_avg_1h
+    entity: symbol
+    domain: finance
+    window: 1h
+    agg: avg(sentiment_score)
+    
+  - name: neg_news_count_1h
+    entity: symbol
+    domain: finance  
+    window: 1h
+    agg: count_if(sentiment_score < -0.3)

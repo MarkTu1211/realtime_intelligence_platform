@@ -1,0 +1,36 @@
+features:
+  - name: login_fail_rate_5m
+    entity: user
+    domain: security
+    window: 5m
+    agg: count_if(event == "login_failed") / count()
+    
+  - name: geo_entropy_24h
+    entity: user
+    domain: security
+    window: 24h
+    agg: entropy(geo_location)
+    
+  - name: api_spike_count_10m
+    entity: user
+    domain: security
+    window: 10m
+    agg: count_if(api_rate_zscore > 3)
+    
+  - name: brute_force_score_15m
+    entity: user
+    domain: security
+    window: 15m
+    agg: (login_fail_rate * geo_entropy * unusual_device_rate)
+    
+  - name: privilege_escalation_attempts_1h
+    entity: user
+    domain: security
+    window: 1h
+    agg: count_if(event == "privilege_escalation")
+    
+  - name: suspicious_activity_score_1h
+    entity: user
+    domain: security
+    window: 1h
+    agg: avg(risk_score)

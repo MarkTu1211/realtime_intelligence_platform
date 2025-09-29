@@ -1,0 +1,28 @@
+features:
+  - name: temp_rise_rate_5m
+    entity: device
+    domain: iot
+    window: 5m
+    agg: (last(temp_c)-first(temp_c))/5
+    description: "Temperature rise rate per minute"
+    
+  - name: vibration_rms_avg_10m
+    entity: device
+    domain: iot
+    window: 10m
+    agg: avg(vibration_rms)
+    description: "10-minute average RMS vibration"
+    
+  - name: temp_anomaly_count_1h
+    entity: device
+    domain: iot
+    window: 1h
+    agg: sum(temp_anomaly)
+    description: "Temperature anomaly count in last hour"
+    
+  - name: maintenance_score
+    entity: device
+    domain: iot
+    window: 30m
+    agg: std(vibration_rms)
+    description: "Maintenance urgency score based on vibration variance"

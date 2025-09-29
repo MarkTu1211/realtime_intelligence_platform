@@ -1,0 +1,16 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+pydantic==1.10.15
+kafka-python==2.0.2
+redis==5.0.1
+clickhouse-connect==0.7.6
+prometheus-client==0.20.0
+PyYAML==6.0.1
+orjson==3.10.3
+numpy==1.26.4
+pandas==2.2.1
+scikit-learn==1.4.1
+sentence-transformers==2.6.1
+requests==2.31.0
+# test
+pytest==8.1.1

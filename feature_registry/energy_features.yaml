@@ -1,0 +1,21 @@
+features:
+  - name: load_spike_indicator_15m
+    entity: grid_node
+    domain: energy
+    window: 15m
+    agg: max(power_kw)
+    description: "Peak load in 15-minute window"
+    
+  - name: frequency_deviation_5m
+    entity: grid_node
+    domain: energy
+    window: 5m
+    agg: std(frequency_hz)
+    description: "Grid frequency stability (deviation from 50Hz)"
+    
+  - name: renewable_ratio_1h
+    entity: grid_node
+    domain: energy
+    window: 1h
+    agg: avg(renewable_percent)
+    description: "Renewable energy percentage in last hour"
