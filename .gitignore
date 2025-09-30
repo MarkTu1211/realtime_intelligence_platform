@@ -1,0 +1,61 @@
+############################
+# Python / FastAPI project #
+############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.dll
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# IDE / tooling
+.idea/
+.vscode/
+*.swp
+*.DS_Store
+
+# Test / coverage
+.pytest_cache/
+cover/
+htmlcov/
+.coverage*
+
+# Cache
+*.cache
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data / secrets (add real names if created later)
+*.env
+*.local
+secrets*.json
+
+# Node (if frontend added later)
+node_modules/
+
+# Logs / dumps
+*.pid
+*.dump
+
+# Generated artifacts
+*.bak
+*.tmp
+*.orig
+
+# Ignore large model / vector indexes placeholders
+models/
+vector_store/
