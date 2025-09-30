@@ -107,6 +107,22 @@ flowchart LR
 3. RAG 升级为 sentence-transformers + Milvus，增加重排序
 4. 回测/模拟板块：完善滑点/手续费/撮合逻辑
 5. 增加 CI（pytest）和 demo 场景自动化脚本
+6. Dashboard 加强：实体搜索、特征分组、窗口可视化（后续）
+
+## 2025-09-30 更新摘要
+- 新增特征 DSL: ema_<N>(field), rolling_sum_<N>(field)
+- 新增端点:
+  - GET  /api/features/{domain}/{entity}/recent
+  - POST /api/admin/reset
+  - POST /api/admin/simulate
+  - GET  /i18n
+- Dashboard 增强:
+  - 多语言切换 (简体/繁體/EN)
+  - 最近事件表 & 特征涨跌箭头
+  - 多实体对比曲线
+  - Admin 操作按钮（重置/批量模拟）
+
+> 可视化仍为零依赖纯原生实现，便于面试离线演示。
 
 ## Contact / Notes
 

@@ -48,7 +48,27 @@ Supported expressions:
 - std(field)/avg(field)
 - (last(field)-first(field))/first(field)
 - count(), count_if(field <|>|<=|>=|== number)
+ - ema_<N>(field) Exponential Moving Average (新增)
+ - rolling_sum_<N>(field) Recent N samples sum (新增)
 Fallback: avg of a common numeric field.
+
+### New Admin & Utility Endpoints (Added 2025-09-30)
+```
+GET  /api/features/{domain}/{entity}/recent?limit=30   # 最近原始事件（倒序）
+POST /api/admin/reset?entity=DEMOCOIN                 # 清空某实体所有事件与特征缓存
+POST /api/admin/simulate?domain=finance&entity=E&count=30  # 批量随机波动模拟注入
+GET  /i18n                                            # 多语言 messages.json
+```
+
+### Enhanced Dashboard (Added 2025-09-30)
+- 多语言切换：简体 / 繁體 / English (前端无刷新动态替换文案)
+- 最近事件表：实时查看窗口内最新注入的原始事件
+- 特征值涨跌指示：特征表中用 ▲ / ▼ 标记与上一轮值相比方向
+- 多实体对比图：输入多个实体 ID（逗号分隔）绘制同步折线
+- Admin 区：一键重置实体 / 批量模拟 30 条事件
+- 价格与多实体两块独立 Canvas（纯原生 JS，无外部依赖）
+
+> 提示：/dashboard 使用内联 HTML/JS，可在无外网环境下直接演示；i18n 资源通过 /i18n 动态加载。
 
 ### Metrics
 Prometheus metrics now include ingestion counts, API request counters, latency histograms, cache hit/miss, and feature compute latency.
