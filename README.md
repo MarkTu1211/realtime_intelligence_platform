@@ -29,8 +29,29 @@ bash scripts/run_finance_demo.sh
 python ingestion/iot_device_simulator.py &
 curl "http://localhost:8088/api/features/iot/dev_001"
 
-# 5. Test RAG query
-curl -X POST "http://localhost:8088/api/rag/query" -H "Content-Type: application/json" -d '{"query": "機器震動"}'
+# 5. Test RAG query (GET form)
+curl "http://localhost:8088/api/rag/query?q=機器震動"
+
+### Windows Finance Demo
+```
+powershell -ExecutionPolicy Bypass -File .\scripts\demo_finance.ps1 -Port 8091 -Entity DEMOCOIN
+```
+This will:
+1. Health check
+2. Ingest sample price events
+3. Fetch features
+4. Print first 25 lines of /metrics
+
+### Feature Expression Support
+Supported expressions:
+- avg(field), sum(field), min(field), max(field), std(field)
+- std(field)/avg(field)
+- (last(field)-first(field))/first(field)
+- count(), count_if(field <|>|<=|>=|== number)
+Fallback: avg of a common numeric field.
+
+### Metrics
+Prometheus metrics now include ingestion counts, API request counters, latency histograms, cache hit/miss, and feature compute latency.
 ```
 
 ## Core Features

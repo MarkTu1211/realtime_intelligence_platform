@@ -1,6 +1,6 @@
-from core.registry_loader import load_registry
-from core.feature_engine import SlidingWindowFeatureEngine
-from core.envelope import wrap_event
+from hkpc_platform.core.registry_loader import load_registry
+from hkpc_platform.core.feature_engine import SlidingWindowFeatureEngine
+from hkpc_platform.core.envelope import wrap_event
 import time
 
 def test_feature_compute_basic():

@@ -4,10 +4,11 @@ from typing import Dict, List, Any, Optional
 import statistics
 import math
 from dataclasses import asdict
-from core.registry_loader import FeatureDefinition
-from core.envelope import Event
-from core.config import WINDOW_SIZES
-from core.metrics import feature_compute_latency
+from hkpc_platform.core.registry_loader import FeatureDefinition
+from hkpc_platform.core.envelope import Event
+from hkpc_platform.core.config import WINDOW_SIZES
+from hkpc_platform.core.metrics import feature_compute_latency, feature_cache_hits, feature_cache_misses
+import re
 
 class SlidingWindowFeatureEngine:
     """
@@ -43,6 +44,8 @@ class SlidingWindowFeatureEngine:
         
         # Invalidate cached features for this entity
         self._invalidate_cache(entity_id)
+    # Track last events (for quick recent events retrieval)
+    # We'll just keep them in the same deque; retrieval method will slice.
     
     def get_features(self, entity_id: str, domain: str = None) -> Dict[str, Any]:
         """Get all computed features for an entity"""
@@ -70,7 +73,9 @@ class SlidingWindowFeatureEngine:
         if cache_key in self.feature_cache:
             cache_time = self.cache_timestamps.get(cache_key, 0)
             if time.time() - cache_time < 10:  # Cache for 10 seconds
+                feature_cache_hits.inc()
                 return self.feature_cache[cache_key]
+        feature_cache_misses.inc()
         
         start_time = time.time()
         
@@ -90,7 +95,7 @@ class SlidingWindowFeatureEngine:
             if not window_events:
                 return None
             
-            # Extract values based on aggregation function
+            # Extract values based on aggregation function (parsing expression)
             value = self._apply_aggregation(window_events, feature_def.agg)
             
             # Cache result
@@ -108,50 +113,94 @@ class SlidingWindowFeatureEngine:
             return None
     
     def _apply_aggregation(self, window_events: List[tuple], agg_func: str) -> Optional[float]:
-        """Apply aggregation function to window events"""
+        """Apply aggregation expression.
+
+        Supported:
+          avg(field), sum(field), min(field), max(field), std(field)
+          std(field)/avg(field)
+          (last(field)-first(field))/first(field)
+          count(), count_if(field <|>|<=|>=|== number)
+        Fallback: avg of first recognized numeric field.
+        """
         if not window_events:
             return None
-            
         try:
-            if agg_func == "count()":
+            expr = agg_func.strip()
+            if expr == "count()":
                 return float(len(window_events))
-            
-            # Extract numeric values (assuming 'value', 'price', 'temp_c', 'vibration_rms', etc.)
-            values = []
-            for _, data in window_events:
-                # Try common field names
-                for field in ['value', 'price', 'temp_c', 'vibration_rms', 'active_power_kw', 'amount']:
-                    if field in data and isinstance(data[field], (int, float)):
-                        values.append(float(data[field]))
-                        break
-            
-            if not values:
-                return None
-            
-            # Apply aggregation
-            if agg_func.startswith("avg(") or agg_func == "mean":
-                return statistics.mean(values)
-            elif agg_func.startswith("sum("):
-                return sum(values)
-            elif agg_func.startswith("std(") or agg_func.startswith("std(price)/avg(price)"):
-                if len(values) < 2:
+            m = re.match(r"count_if\((\w+)\s*(==|<=|>=|<|>)\s*([-+]?[0-9]*\.?[0-9]+)\)", expr)
+            if m:
+                field, op, num = m.groups()
+                threshold = float(num)
+                cnt = 0
+                for _, data in window_events:
+                    if field in data and isinstance(data[field], (int,float)):
+                        v = float(data[field])
+                        if ((op=='<' and v<threshold) or (op=='>' and v>threshold) or
+                            (op=='<=' and v<=threshold) or (op=='>=' and v>=threshold) or
+                            (op=='==' and v==threshold)):
+                            cnt += 1
+                return float(cnt)
+            vol = re.match(r"std\((\w+)\)/avg\((\w+)\)", expr)
+            mom = re.match(r"\(last\((\w+)\)-first\((\w+)\)\)/first\((\w+)\)", expr)
+            simple = re.match(r"(avg|sum|min|max|std)\((\w+)\)", expr)
+            ema_pat = re.match(r"ema_(\d+)\((\w+)\)", expr)
+            roll_sum_pat = re.match(r"rolling_sum_(\d+)\((\w+)\)", expr)
+            def collect(f):
+                vals = []
+                for _, data in window_events:
+                    if f in data and isinstance(data[f], (int,float)):
+                        vals.append(float(data[f]))
+                return vals
+            if ema_pat:
+                period = int(ema_pat.group(1)); field = ema_pat.group(2)
+                vals = collect(field)
+                if not vals: return None
+                if period < 1: period = 1
+                alpha = 2/(period+1)
+                ema = vals[0]
+                for v in vals[1:]:
+                    ema = (v - ema)*alpha + ema
+                return ema
+            if roll_sum_pat:
+                period = int(roll_sum_pat.group(1)); field = roll_sum_pat.group(2)
+                vals = collect(field)
+                if not vals: return None
+                if period < 1: period = 1
+                recent = vals[-period:]
+                return float(sum(recent))
+            if vol and vol.group(1)==vol.group(2):
+                f = vol.group(1)
+                vals = collect(f)
+                if len(vals)<2:
                     return 0.0
-                if "avg" in agg_func:  # volatility calculation
-                    mean_val = statistics.mean(values)
-                    return statistics.stdev(values) / mean_val if mean_val != 0 else 0.0
-                return statistics.stdev(values)
-            elif agg_func.startswith("min("):
-                return min(values)
-            elif agg_func.startswith("max("):
-                return max(values)
-            elif "last" in agg_func and "first" in agg_func:  # rate calculations
-                if len(values) >= 2:
-                    return (values[-1] - values[0]) / (len(window_events) * 60 / len(values))  # per minute
-                return 0.0
-            else:
-                # Default to mean
-                return statistics.mean(values)
-                
+                mean_v = statistics.mean(vals)
+                return statistics.stdev(vals)/mean_v if mean_v!=0 else 0.0
+            if mom and mom.group(1)==mom.group(2)==mom.group(3):
+                f = mom.group(1)
+                vals = collect(f)
+                if len(vals)<2:
+                    return 0.0
+                return (vals[-1]-vals[0]) / vals[0] if vals[0]!=0 else 0.0
+            if simple:
+                func, f = simple.groups()
+                vals = collect(f)
+                if not vals:
+                    return None
+                if func=='avg': return statistics.mean(vals)
+                if func=='sum': return sum(vals)
+                if func=='min': return min(vals)
+                if func=='max': return max(vals)
+                if func=='std': return statistics.stdev(vals) if len(vals)>1 else 0.0
+            fallback_fields = ['value','price','volume','temp_c','vibration_rms','active_power_kw','amount']
+            vals=[]
+            for _, data in window_events:
+                for f in fallback_fields:
+                    if f in data and isinstance(data[f], (int,float)):
+                        vals.append(float(data[f])); break
+            if not vals:
+                return None
+            return statistics.mean(vals)
         except Exception as e:
             print(f"Error in aggregation {agg_func}: {e}")
             return None
@@ -173,3 +222,29 @@ class SlidingWindowFeatureEngine:
             "cached_features": len(self.feature_cache),
             "feature_definitions": len(self.feature_defs)
         }
+
+    def get_recent_events(self, entity_id: str, limit: int = 20):
+        """Return up to last N raw events (most recent first) for an entity."""
+        if entity_id not in self.entity_events:
+            return []
+        # events stored oldest->newest; slice from end
+        items = list(self.entity_events[entity_id])[-limit:]
+        out = []
+        for ts, data in reversed(items):
+            out.append({
+                "ts": int(ts*1000),
+                "data": data
+            })
+        return out
+
+    def reset_entity(self, entity_id: str):
+        """Clear all events and cached features for one entity."""
+        if entity_id in self.entity_events:
+            del self.entity_events[entity_id]
+        # remove cached features
+        keys_to_remove = [k for k in self.feature_cache.keys() if k[0]==entity_id]
+        for k in keys_to_remove:
+            del self.feature_cache[k]
+            if k in self.cache_timestamps:
+                del self.cache_timestamps[k]
+        return {"status":"reset","entity":entity_id}

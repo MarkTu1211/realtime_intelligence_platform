@@ -1,4 +1,4 @@
-from core.registry_loader import load_registry, get_features_by_domain
+from hkpc_platform.core.registry_loader import load_registry, get_features_by_domain
 
 def test_load_registry():
     """Test loading feature registry"""

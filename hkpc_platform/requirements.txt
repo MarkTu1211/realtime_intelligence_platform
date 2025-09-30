@@ -9,7 +9,7 @@ PyYAML==6.0.1
 orjson==3.10.3
 numpy==1.26.4
 pandas==2.2.1
-scikit-learn==1.4.1
+scikit-learn==1.4.2  # bumped from 1.4.1 (unavailable wheel) to fix install
 sentence-transformers==2.6.1
 requests==2.31.0
 # test

@@ -2,7 +2,7 @@ import asyncio
 import random
 import time
 import json
-from core.envelope import wrap_event
+from hkpc_platform.core.envelope import wrap_event
 
 DEVICES = [f"dev_{i:03d}" for i in range(10)]
 

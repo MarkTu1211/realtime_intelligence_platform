@@ -1,0 +1,68 @@
+﻿{
+    "query":  "è½æºä¼åç­ç¥",
+    "domain_filter":  null,
+    "results":  [
+                    {
+                        "document":  {
+                                         "id":  "doc_001",
+                                         "domain":  "maintenance",
+                                         "lang":  "zh-yue",
+                                         "text":  "æ©å¨éåçªç¶åé«ï¼å¤æ¸è¦æª¢æ¥è»¸æ¿æ½¤æ»çæ\u0085åç·åºèºçµ²ã",
+                                         "keywords":  [
+                                                          "éå",
+                                                          "è»¸æ¿",
+                                                          "æ½¤æ»",
+                                                          "èºçµ²"
+                                                      ],
+                                         "context":  "è¨­åç¶­è­·"
+                                     },
+                        "similarity":  0.0,
+                        "relevance":  "low"
+                    },
+                    {
+                        "document":  {
+                                         "id":  "doc_002",
+                                         "domain":  "maintenance",
+                                         "lang":  "zh-yue",
+                                         "text":  "æº«åº¦éé«å¯è½ä¿æ£ç±ç³»çµ±æåé¡ï¼è¦æ¸\u0085æ½é¢¨æåæª¢æ¥æ£ç±çã",
+                                         "keywords":  [
+                                                          "æº«åº¦",
+                                                          "æ£ç±",
+                                                          "é¢¨æ",
+                                                          "æ£ç±ç"
+                                                      ],
+                                         "context":  "ç±ç®¡ç"
+                                     },
+                        "similarity":  0.0,
+                        "relevance":  "low"
+                    },
+                    {
+                        "document":  {
+                                         "id":  "doc_003",
+                                         "domain":  "safety",
+                                         "lang":  "zh-yue",
+                                         "text":  "å¦æç¼ç¾ç°å¸¸è²é³æè\u0085æ°£å³ï¼è¦å³å»åæ©æª¢æ¥ï¼å®å\u0085¨ç¬¬ä¸ã",
+                                         "keywords":  [
+                                                          "ç°å¸¸",
+                                                          "è²é³",
+                                                          "æ°£å³",
+                                                          "åæ©",
+                                                          "å®å\u0085¨"
+                                                      ],
+                                         "context":  "å®å\u0085¨æä½"
+                                     },
+                        "similarity":  0.0,
+                        "relevance":  "low"
+                    }
+                ],
+    "metadata":  {
+                     "intent":  "general_inquiry",
+                     "urgency":  "low",
+                     "language":  "cantonese/chinese",
+                     "total_corpus_size":  8
+                 },
+    "suggested_actions":  [
+                              "åèç¸éææª",
+                              "è«®è©¢å°æ¥­äººå¡"
+                          ]
+}

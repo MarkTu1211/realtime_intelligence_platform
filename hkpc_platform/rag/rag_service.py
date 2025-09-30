@@ -2,6 +2,7 @@ import json
 import os
 from fastapi import APIRouter, Query, HTTPException
 from typing import List, Dict, Any
+from hkpc_platform.core.metrics import api_requests_total, api_request_latency
 from .embedder_stub import StubEmbedder
 
 router = APIRouter()
@@ -88,9 +89,10 @@ async def rag_query(
             },
             "suggested_actions": generate_suggestions(results, intent)
         }
-        
+        # Metrics after successful build
+        api_requests_total.labels(method="GET", endpoint="/rag/query", status=200).inc()
+        api_request_latency.observe(0.0)
         return response
-        
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"RAG query error: {str(e)}")
 

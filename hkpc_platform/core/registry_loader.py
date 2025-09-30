@@ -10,8 +10,9 @@ class FeatureDefinition:
     domain: str
     window: str
     agg: str
+    description: str | None = None  # optional metadata field
     dependencies: List[str] = None
-    
+
     def __post_init__(self):
         if self.dependencies is None:
             self.dependencies = []
@@ -33,7 +34,10 @@ def load_registry(registry_dir: str) -> List[FeatureDefinition]:
                 
             if 'features' in data:
                 for feature_data in data['features']:
-                    feature_def = FeatureDefinition(**feature_data)
+                    # Accept extra keys gracefully (e.g., description) by filtering
+                    allowed = {"name","entity","domain","window","agg","description","dependencies"}
+                    filtered = {k: v for k, v in feature_data.items() if k in allowed}
+                    feature_def = FeatureDefinition(**filtered)
                     definitions.append(feature_def)
                     
         except Exception as e:

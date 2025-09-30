@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import os
@@ -66,6 +67,26 @@ async def root():
             "health": "/health"
         }
     }
+
+@app.get("/dashboard", response_class=HTMLResponse)
+async def dashboard():
+    """Proxy /dashboard page (delegates to hkpc_platform implementation if available)."""
+    try:
+        # Reuse the richer dashboard from packaged module
+        from hkpc_platform.api.api_gateway import dashboard as pkg_dashboard  # type: ignore
+        return await pkg_dashboard()  # type: ignore
+    except Exception:
+        # Fallback minimal HTML so user still sees something
+        return """
+        <html><head><meta charset='utf-8'><title>Dashboard Placeholder</title></head>
+        <body style='font-family:Arial;padding:32px;'>
+        <h2>Dashboard (Root-Level Entry)</h2>
+        <p>检测到你正在运行根目录的 <code>api/api_gateway.py</code>。 推荐改用:</p>
+        <pre>uvicorn hkpc_platform.api.api_gateway:app --reload --port 8091</pre>
+        <p>那样可以获得完整交互式仪表盘、/metrics 与特征表达式支持。</p>
+        <p>当前根版本没有加载内部特征注册表。</p>
+        </body></html>
+        """
 
 @app.get("/health")
 async def health_check():
